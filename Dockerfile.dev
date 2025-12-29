@@ -1,0 +1,42 @@
+# Local NotebookLM - Development Dockerfile
+# Lighter image for testing - downloads models on first run
+# Use this for development, not for air-gapped deployment
+
+FROM python:3.11-slim
+
+ENV PYTHONDONTWRITEBYTECODE=1
+ENV PYTHONUNBUFFERED=1
+
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    build-essential \
+    cmake \
+    ffmpeg \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy and install requirements
+COPY requirements.txt .
+RUN CMAKE_ARGS="-DGGML_AVX2=ON" pip install --no-cache-dir -r requirements.txt
+
+# Create directories for models and data
+RUN mkdir -p /models/llm /models/embeddings /models/tts /app/data
+
+# Copy application code
+COPY app/ /app/
+
+# Environment variables (models downloaded at runtime)
+ENV LLM_MODEL_PATH=/models/llm/model.gguf
+ENV EMBEDDING_MODEL_PATH=/models/embeddings
+ENV DATA_DIR=/app/data
+ENV PIPER_PATH=piper
+ENV TTS_MODEL_PATH=/models/tts
+
+EXPOSE 8501
+
+CMD ["streamlit", "run", "main.py", \
+     "--server.port=8501", \
+     "--server.address=0.0.0.0", \
+     "--server.headless=true"]
+

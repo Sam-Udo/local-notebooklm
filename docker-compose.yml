@@ -1,0 +1,28 @@
+# Local NotebookLM - Docker Compose Configuration
+# Use this for easy local development and testing
+
+services:
+  notebooklm:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8501:8501"
+    volumes:
+      # Persist data between container restarts
+      - notebooklm_data:/app/data
+      # Optional: Mount local models directory if you have models locally
+      # - ./models:/models:ro
+    environment:
+      - CPU_THREADS=4  # Adjust based on your CPU
+    deploy:
+      resources:
+        limits:
+          memory: 8G  # Minimum 8GB RAM recommended
+        reservations:
+          memory: 4G
+    restart: unless-stopped
+
+volumes:
+  notebooklm_data:
+

@@ -1,0 +1,30 @@
+# Local NotebookLM - CPU-optimized RAG with Podcast Generation
+# All dependencies selected for CPU efficiency and offline use
+
+# Core Framework
+streamlit==1.40.2
+
+# LLM Engine (CPU optimized)
+llama-cpp-python==0.3.2
+
+# Vector Database (lightweight, no server needed)
+chromadb==0.5.23
+
+# Embeddings (tiny and fast on CPU)
+sentence-transformers==3.3.1
+
+# Document Processing
+PyMuPDF==1.25.1
+python-docx==1.1.2
+openpyxl==3.1.5
+
+# Audio Processing
+pydub==0.25.1
+
+# Text Processing
+tiktoken==0.8.0
+
+# Utilities
+numpy==1.26.4
+tqdm==4.67.1
+

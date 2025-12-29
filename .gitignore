@@ -1,0 +1,44 @@
+# Local NotebookLM - Git Ignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+venv/
+.venv/
+env/
+.env/
+
+# Models (large files - download separately)
+models/
+*.gguf
+*.onnx
+*.bin
+
+# Data (user uploads and indexes)
+data/
+*.db
+*.sqlite
+
+# Generated audio
+*.mp3
+*.wav
+
+# Docker
+*.tar
+*.tar.gz
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
